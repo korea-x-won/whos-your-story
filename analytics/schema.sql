@@ -28,3 +28,12 @@ CREATE TABLE IF NOT EXISTS route_totals (
 );
 
 CREATE INDEX IF NOT EXISTS route_totals_by_count ON route_totals(total DESC);
+
+CREATE TABLE IF NOT EXISTS context_totals (
+  dimension TEXT NOT NULL CHECK (dimension IN ('country','region','os','device','day')),
+  bucket TEXT NOT NULL,
+  language TEXT NOT NULL CHECK (language IN ('ja','ko','en')),
+  result_id TEXT NOT NULL CHECK (result_id IN ('r10','r15','r20','r25','r30','r35','r40','r45')),
+  total INTEGER NOT NULL DEFAULT 0 CHECK (total >= 0),
+  PRIMARY KEY (dimension, bucket, language, result_id)
+);
