@@ -21,7 +21,7 @@ code{overflow-wrap:anywhere;color:#e8dfd1}@media(max-width:720px){form{grid-temp
 <body>
 <main>
 <h1>WHO'S YOUR STORY? 統計</h1>
-<p class="muted">集計済みの回答数・結果数・ルート数を表示します。個別の診断記録はありません。</p>
+<p class="muted">集計済みの回答数・結果数・ルート数、および国・地域・OS・端末種別・診断日を表示します。個別の診断記録はありません。</p>
 <section class="panel">
 <form id="loadForm">
 <label>Worker URL（https://…workers.dev）<input id="endpoint" type="url" required placeholder="https://whos-your-story-analytics.example.workers.dev"></label>
@@ -52,6 +52,25 @@ form.addEventListener('submit',async event=>{
   renderTable('質問ごとの回答数',data.answers,[{key:'language',label:'言語'},{key:'character_version',label:'版'},{key:'question_id',label:'質問'},{key:'answer',label:'回答',format:v=>v?'はい':'いいえ'},{key:'total',label:'回数'}]);
   renderTable('結果の回数',data.results,[{key:'language',label:'言語'},{key:'character_version',label:'版'},{key:'result_id',label:'結果'},{key:'total',label:'回数'}]);
   renderTable('回答ルートの回数',data.routes,[{key:'language',label:'言語'},{key:'character_version',label:'版'},{key:'result_id',label:'結果'},{key:'route_key',label:'ルート'},{key:'total',label:'回数'}]);
+  if(Array.isArray(data.context)){
+    const dimensions=[['country','国別（IPから推定）'],['region','地域別（国・行政区コード）'],['os','OS別（推定）'],['device','端末種別（推定）'],['day','診断日別（UTC）']];
+    for(const [dimension,title] of dimensions){
+      const rows=data.context.filter(r=>r.dimension===dimension);
+      const buckets=new Map();
+      for(const r of rows){
+        if(!buckets.has(r.bucket))buckets.set(r.bucket,{bucket:r.bucket,total:0});
+        const b=buckets.get(r.bucket),n=Number(r.total)||0;
+        b[r.result_id]=(b[r.result_id]||0)+n;b.total+=n;
+      }
+      const phases=['r10','r15','r20','r25','r30','r35','r40','r45'];
+      const ranked=[...buckets.values()].sort((a,b)=>dimension==='day'?b.bucket.localeCompare(a.bucket):b.total-a.total||a.bucket.localeCompare(b.bucket));
+      const label=v=>{if(v==='Unknown')return '不明';if(dimension==='country'){try{return new Intl.DisplayNames(['ja'],{type:'region'}).of(v)+' ('+v+')'}catch{}}return v;};
+      renderTable(title+'：全言語',ranked,[{key:'bucket',label:'区分',format:label},{key:'total',label:'合計'},...phases.map(p=>({key:p,label:p.slice(1,2)+'.'+p.slice(2),format:v=>v??0}))]);
+      renderTable(title+'：言語別',rows,[{key:'bucket',label:'区分',format:label},{key:'language',label:'言語'},{key:'result_id',label:'結果'},{key:'total',label:'回数'}]);
+    }
+  }else{
+    const note=document.createElement('p');note.className='muted';note.textContent='地域・端末統計は新しいWorkerのデプロイ後に表示されます。';tables.append(note);
+  }
   status.textContent='集計を読み込みました。トークンは保存していません。';
  }catch(error){status.textContent='読み込めませんでした: '+error.message}
 });
