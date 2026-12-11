@@ -9,3 +9,7 @@ Public repository for whos-your-story
 - The adopted 1.0–4.5 cards are in `assets/result-cards/{male,female}/`.
 - Korean and English results display translated text alongside artwork. Original downloadable cards retain Japanese lettering.
 - Shared result pages preserve language and character version in their paths and include X image-preview metadata.
+
+## Optional anonymous statistics
+
+An optional Cloudflare Worker + D1 backend can count completed answer routes, per-question yes/no answers, and final results as aggregate totals. Collection is off until the backend is deployed and its endpoint is configured in the three language pages. See [`analytics/README.md`](analytics/README.md) for setup and privacy details.
