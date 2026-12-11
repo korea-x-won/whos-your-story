@@ -12,4 +12,4 @@ Public repository for whos-your-story
 
 ## Optional anonymous statistics
 
-An optional Cloudflare Worker + D1 backend can count completed answer routes, per-question yes/no answers, and final results as aggregate totals. Collection is off until the backend is deployed and its endpoint is configured in the three language pages. See [`analytics/README.md`](analytics/README.md) for setup and privacy details.
+A Cloudflare Worker + D1 backend counts completed answer routes, per-question yes/no answers, and final results as aggregate totals once configured. Collection is off until the backend is deployed and its endpoint is set in the three language pages. After activation, completed runs are counted automatically; the title screen displays a notice without asking visitors to opt in or out. See [`analytics/README.md`](analytics/README.md) for setup and privacy details.
