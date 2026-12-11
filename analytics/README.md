@@ -1,6 +1,6 @@
 # Anonymous quiz statistics
 
-This directory contains an optional Cloudflare Worker + D1 backend for the GitHub Pages quiz. The quiz sends one event only after a completed run and only after the visitor checks the optional statistics consent box. The Worker validates that the answer sequence is a real path in the quiz tree, then increments aggregate counters in one D1 batch. It does not store a per-run row, account, cookie, IP address, or user agent.
+This directory contains an optional Cloudflare Worker + D1 backend for the GitHub Pages quiz. Once enabled, the quiz automatically sends one event after each completed run; there is no consent checkbox. The title screen displays a short notice describing the aggregate statistics. The Worker validates that the answer sequence is a real path in the quiz tree, then increments aggregate counters in one D1 batch. It does not store a per-run row, account, cookie, IP address, or user agent.
 
 The endpoint is not active until you deploy the Worker and set the endpoint URL in all three site HTML files. A public endpoint can still receive forged requests, so treat totals as directional hobby-project statistics rather than audit-grade data. The Worker rejects invalid origins and paths, but Origin is not an authentication mechanism.
 
@@ -39,7 +39,7 @@ In `index.html`, `ko/index.html`, and `en/index.html`, replace the empty `analyt
 <meta name="analytics-endpoint" content="https://YOUR-WORKER.workers.dev/collect">
 ```
 
-Commit and push the site update. Visitors will then see the optional, unchecked statistics-consent checkbox on the title screen. Only completed runs from visitors who check it are counted.
+Commit and push the site update. The title screen will show a short notice. Completed runs are counted automatically while the endpoint is configured.
 
 ## 4. View aggregate statistics
 
@@ -50,4 +50,4 @@ The database stores only:
 - Result totals
 - Answer-route totals grouped by language, character version, and result
 
-Repeated completed attempts count as separate runs. A shared result link or an incomplete quiz is not counted. The raw answer sequence is not stored per user; it appears only as a route key in the aggregate table.
+Repeated completed attempts count as separate runs. A shared result link or an incomplete quiz is not counted. The site displays a notice, but does not ask visitors to opt in or out. The raw answer sequence is not stored per user; it appears only as a route key in the aggregate table.
