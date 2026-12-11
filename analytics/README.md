@@ -51,3 +51,9 @@ The database stores only:
 - Answer-route totals grouped by language, character version, and result
 
 Repeated completed attempts count as separate runs. A shared result link or an incomplete quiz is not counted. The site displays a notice, but does not ask visitors to opt in or out. The raw answer sequence is not stored per user; it appears only as a route key in the aggregate table.
+
+## Additional coarse context statistics
+
+For existing installations, run only the new `CREATE TABLE IF NOT EXISTS context_totals` statement from `schema.sql` in the D1 Console **before** deploying the updated worker. Existing tables and counts are preserved. Redeploy the full updated `worker.js` with the existing DB binding and ADMIN_TOKEN secret. The dashboard remains compatible with the earlier Worker.
+
+For each completed quiz, the Worker increments separate country, first-level region, OS family, device category, and UTC calendar-day counters by language and phase. The five dimensions are not stored together as an individual event. Country and region are approximate IP-derived Cloudflare metadata; OS and device are best-effort header classifications, not reliable hardware identification. No raw IP, raw User-Agent, precise coordinates, cookies, or unique device IDs are written to D1. Counts start at the new deployment and cannot be reconstructed for earlier runs. The title screen describes the additional collection. Review applicable privacy disclosure/consent requirements and Cloudflare logging settings separately.
