@@ -1,0 +1,9 @@
+name = "whos-your-story-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "whos-your-story-analytics"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
