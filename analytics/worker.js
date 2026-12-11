@@ -77,6 +77,23 @@ function tokenMatches(expected, supplied) {
   return difference === 0;
 }
 
+function contextBuckets(request, day) {
+  const cf=request.cf||{};
+  const code=String(cf.country||"").toUpperCase();
+  const country=/^[A-Z]{2}$/.test(code)&&!["XX","T1"].includes(code)?code:"Unknown";
+  const rc=String(cf.regionCode||"").toUpperCase();
+  const region=country!=="Unknown"&&/^[A-Z0-9-]{1,12}$/.test(rc)?country+"-"+rc:country==="Unknown"?"Unknown":country+"-Unknown";
+  const ua=request.headers.get("User-Agent")||"";
+  const platform=(request.headers.get("Sec-CH-UA-Platform")||"").replace(/"/g,"");
+  const mobile=request.headers.get("Sec-CH-UA-Mobile");
+  const ipad=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&/Mobile\//i.test(ua));
+  const ios=ipad||/iPhone|iPod/i.test(ua)||platform==="iOS";
+  const android=/Android/i.test(ua)||platform==="Android";
+  const os=ios?"iOS/iPadOS":android?"Android":/CrOS/i.test(ua)||platform==="Chrome OS"?"ChromeOS":/Windows/i.test(ua)||platform==="Windows"?"Windows":/Macintosh|Mac OS X/i.test(ua)||platform==="macOS"?"macOS":/Linux/i.test(ua)||platform==="Linux"?"Linux":"Unknown";
+  const device=ipad||/Tablet|Kindle|Silk/i.test(ua)||(android&&!/Mobile/i.test(ua)&&mobile!=="?1")?"Tablet":/iPhone|iPod|Mobile/i.test(ua)||mobile==="?1"?"Mobile":os==="Unknown"||ios?"Unknown": "Desktop";
+  return [["country",country],["region",region],["os",os],["device",device],["day",day]];
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -125,7 +142,11 @@ export default {
             "INSERT INTO route_totals (language, character_version, result_id, route_key, total) VALUES (?, ?, ?, ?, 1) ON CONFLICT(language, character_version, result_id, route_key) DO UPDATE SET total = total + 1, updated_at = CURRENT_TIMESTAMP"
           ).bind(event.lang, event.gender, event.result, event.routeKey)
         );
-        await env.DB.batch(statements);
+        const contextStatements = contextBuckets(request, new Date().toISOString().slice(0, 10)).map(([dimension,bucket]) =>
+          env.DB.prepare("INSERT INTO context_totals (dimension, bucket, language, result_id, total) VALUES (?, ?, ?, ?, 1) ON CONFLICT(dimension, bucket, language, result_id) DO UPDATE SET total = total + 1")
+            .bind(dimension, bucket, event.lang, event.result)
+        );
+        await env.DB.batch([...statements, ...contextStatements]);
         return json({ ok: true }, 200, origin);
       } catch {
         return json({ error: "storage_unavailable" }, 503, origin);
@@ -139,15 +160,17 @@ export default {
         return json({ error: "unauthorized" }, 401, originAllowed ? origin : "");
       }
       try {
-        const [answers, results, routes] = await Promise.all([
+        const [answers, results, routes, context] = await Promise.all([
           env.DB.prepare("SELECT language, character_version, question_id, answer, total, updated_at FROM answer_totals ORDER BY language, character_version, question_id, answer").all(),
           env.DB.prepare("SELECT language, character_version, result_id, total, updated_at FROM result_totals ORDER BY language, character_version, result_id").all(),
-          env.DB.prepare("SELECT language, character_version, result_id, route_key, total, updated_at FROM route_totals ORDER BY total DESC, language, character_version").all()
+          env.DB.prepare("SELECT language, character_version, result_id, route_key, total, updated_at FROM route_totals ORDER BY total DESC, language, character_version").all(),
+          env.DB.prepare("SELECT dimension, bucket, language, result_id, total FROM context_totals ORDER BY dimension, bucket, language, result_id").all()
         ]);
         return json({
           answers: answers.results || [],
           results: results.results || [],
-          routes: routes.results || []
+          routes: routes.results || [],
+          context: context.results || []
         }, 200, origin);
       } catch {
         return json({ error: "storage_unavailable" }, 503, originAllowed ? origin : "");
