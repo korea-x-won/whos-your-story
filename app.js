@@ -46,7 +46,7 @@ const faqEntries={
     ],
     [
       "数字が大きいほど優れているのですか？",
-      "いいえ。数字は人間としての優劣や知能の高さを示すものではありません。それぞれのフェーズには強みと限界があり、環境や状況によって適した価値観は異なります。フェーズは固定された性格でもなく、変化することがあります。"
+      "いいえ。数字は人間としての優劣や知能の高さを示すものではありません。\n\nこのモデルでは、数字が大きいほど、判断するときに考慮する項目（変数・パラメータ）が多くなると考えます。考慮する項目が少なければ、シンプルに考え、短時間で答えを出すことができます。一方、項目が多ければ、より複雑な問題に対応する力が求められ、思考に必要な時間や労力（思考コスト）も増えます。\n\n例えば、決められたルールを守るだけで解決できる問題に、すべてのルールを見直す必要はありません。素早く判断することが重要な場面もあれば、さまざまな立場や条件を考慮することが重要な場面もあります。\n\nそれぞれのフェーズには強みと限界があり、環境や状況によって適した価値観は異なります。フェーズは固定された性格でもなく、変化することがあります。"
     ],
     [
       "MBTIとは何が違うのですか？",
@@ -72,7 +72,7 @@ const faqEntries={
     ],
     [
       "숫자가 클수록 더 우수한가요?",
-      "아닙니다. 숫자는 인간으로서의 우열이나 지능의 높낮이를 나타내지 않습니다. 각 페이즈에는 강점과 한계가 있으며 환경과 상황에 따라 적합한 가치관이 다릅니다. 페이즈는 고정된 성격이 아니며 변화할 수 있습니다."
+      "아닙니다. 숫자는 인간으로서의 우열이나 지능의 높낮이를 나타내지 않습니다.\n\n이 모델에서는 숫자가 클수록 판단할 때 고려하는 항목(변수·파라미터)이 많아진다고 봅니다. 고려할 항목이 적으면 단순하게 생각하고 짧은 시간 안에 답을 낼 수 있습니다. 반면 항목이 많으면 더 복잡한 문제를 해결할 수 있는 능력이 필요하며, 사고에 드는 시간과 노력(사고 비용)도 늘어납니다.\n\n예를 들어 정해진 규칙을 지키는 것만으로 해결할 수 있는 문제라면 모든 규칙을 다시 검토할 필요는 없습니다. 빠른 판단이 중요한 상황도 있고, 다양한 입장과 조건을 고려하는 것이 중요한 상황도 있습니다.\n\n각 페이즈에는 강점과 한계가 있으며 환경과 상황에 따라 적합한 가치관이 다릅니다. 페이즈는 고정된 성격이 아니며 변화할 수 있습니다."
     ],
     [
       "MBTI와는 무엇이 다른가요?",
@@ -98,7 +98,7 @@ const faqEntries={
     ],
     [
       "Is a higher number better?",
-      "No. The number is not a measure of human worth or intelligence. Each phase has strengths and limitations, and different values may be useful in different circumstances. A phase is not a fixed personality trait and can change."
+      "No. The number is not a measure of human worth or intelligence.\n\nIn this model, a higher number means considering more factors (variables or parameters) when making a decision. With fewer factors, thinking is simpler and answers can be reached quickly. Considering more factors requires the ability to handle more complex problems, as well as more time and mental effort (the cost of thinking).\n\nFor example, if a problem can be solved by following an established rule, there is no need to rethink every rule. Some situations call for quick decisions, while others call for consideration of different perspectives and conditions.\n\nEach phase has strengths and limitations, and different values may be useful in different circumstances. A phase is not a fixed personality trait and can change."
     ],
     [
       "How is this different from MBTI?",
