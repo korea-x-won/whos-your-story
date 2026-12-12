@@ -34,11 +34,93 @@ function submitAnalytics(resultId){if(!analyticsEndpoint)return;const payload={l
 function answer(value){const next=nodes[current][value?'yes':'no'];history.push({id:current,answer:value});if(results[next]){submitAnalytics(next);renderResult(next);}else{current=next;renderQuestion();}}
 function undo(){if(history.length){current=history.pop().id;renderQuestion();}}
 function resultFor(id){const r={...results[id]};if(gender==='female'){if(id==='r15')r.recs=[r.recs[0],{ja:'若きウェルテルの悩み',ko:'젊은 베르테르의 슬픔',en:'The Sorrows of Young Werther'}[lang],r.recs[2]];if(id==='r25'){r.detailTag={ja:'はぁ？あんたバカァ？',ko:'뭐? 너 바보야?',en:'Huh? Are you kidding me?'}[lang];r.desc={ja:'困難を課題と捉え、努力や工夫によって成長できると信じます。挑戦や強いライバルとの出会いを楽しみ、自ら行動することで人生を切り拓いていきます。',ko:'어려움을 과제로 받아들이고, 노력과 궁리를 통해 성장할 수 있다고 믿습니다. 도전과 강한 라이벌과의 만남을 즐기며, 스스로 행동하여 삶을 개척합니다.',en:'You see difficulties as challenges and believe you can grow through effort and ingenuity. You enjoy taking on challenges and meeting strong rivals, shaping your life through your own actions.'}[lang];}}return r;}
+const faqEntries={
+  "ja": [
+    [
+      "この数字は何を意味していますか？",
+      "整数部分は、社会や人生のルールに対して何に価値を感じるかを表しています。\n1.x：ルールを守ること。\n2.x：ルールの中で勝つこと。\n3.x：新しいルールを作ること。\n4.x：さまざまなルールを調整・統合すること。\nここでいうルールには、社会規範だけでなく、評価基準や人生の目的なども含まれます。"
+    ],
+    [
+      "「.0」と「.5」の違いは何ですか？",
+      "同じ整数部分を持つフェーズは、基本的に同じ価値観を共有しています。「.0」はその価値観に基づいて生きる段階、「.5」はその価値観の中で自分の行動や生き方を主体的にコントロールできる段階です。整数部分は価値観、小数部分は主体性を表します。"
+    ],
+    [
+      "数字が大きいほど優れているのですか？",
+      "いいえ。数字は人間としての優劣や知能の高さを示すものではありません。それぞれのフェーズには強みと限界があり、環境や状況によって適した価値観は異なります。フェーズは固定された性格でもなく、変化することがあります。"
+    ],
+    [
+      "MBTIとは何が違うのですか？",
+      "MBTIはものの見方や判断の仕方などの心理的な選好を16タイプに分類します。この診断は、何に価値を感じ、どのような物語を求めて生きるのかを8つのフェーズで捉えます。なお、この診断は物語フェーズモデルに基づくエンターテインメントであり、標準化された心理検査ではありません。"
+    ],
+    [
+      "なぜ物語の登場人物で説明するのですか？",
+      "価値観は抽象的な言葉だけでは理解しにくいものです。物語の登場人物が何を求め、どのような葛藤を抱え、どう行動するのかを見ることで、それぞれのフェーズの価値観を具体的に理解できます。"
+    ],
+    [
+      "フェーズ5.0は存在しますか？",
+      "物語フェーズモデルでは、人間個人の枠を超え、あらゆる情報と接続する知性を理論上のフェーズ5.0として想定しています。大規模言語モデル（LLM）はその考え方に近い存在の一例です。ただし、5.0が実現していると断定するものではなく、今回の人間向け診断は1.0〜4.5を対象としています。"
+    ]
+  ],
+  "ko": [
+    [
+      "이 숫자는 무엇을 의미하나요?",
+      "정수 부분은 사회와 삶의 규칙에 대해 무엇을 중요하게 여기는지를 나타냅니다.\n1.x: 규칙을 지키는 것.\n2.x: 규칙 안에서 이기는 것.\n3.x: 새로운 규칙을 만드는 것.\n4.x: 다양한 규칙을 조정하고 통합하는 것.\n여기서 규칙은 사회 규범뿐 아니라 평가 기준, 삶의 목적 등도 포함합니다."
+    ],
+    [
+      "‘.0’과 ‘.5’의 차이는 무엇인가요?",
+      "정수 부분이 같은 페이즈는 기본적으로 같은 가치관을 공유합니다. ‘.0’은 그 가치관에 따라 살아가는 단계이며, ‘.5’는 그 가치관 안에서 자신의 행동과 삶을 주체적으로 조절할 수 있는 단계입니다. 정수 부분은 가치관을, 소수 부분은 주체성을 나타냅니다."
+    ],
+    [
+      "숫자가 클수록 더 우수한가요?",
+      "아닙니다. 숫자는 인간으로서의 우열이나 지능의 높낮이를 나타내지 않습니다. 각 페이즈에는 강점과 한계가 있으며 환경과 상황에 따라 적합한 가치관이 다릅니다. 페이즈는 고정된 성격이 아니며 변화할 수 있습니다."
+    ],
+    [
+      "MBTI와는 무엇이 다른가요?",
+      "MBTI는 정보를 받아들이고 판단하는 방식 등 심리적 선호를 16가지 유형으로 분류합니다. 이 진단은 무엇을 중요하게 여기고 어떤 이야기를 추구하며 살아가는지를 8가지 페이즈로 살펴봅니다. 이 진단은 이야기 페이즈 모델에 기반한 오락용 콘텐츠이며 표준화된 심리검사가 아닙니다."
+    ],
+    [
+      "왜 이야기 속 등장인물로 설명하나요?",
+      "가치관은 추상적인 말만으로 이해하기 어려울 수 있습니다. 등장인물이 무엇을 추구하고 어떤 갈등을 겪으며 어떻게 행동하는지 살펴보면 각 페이즈의 가치관을 구체적으로 이해할 수 있습니다."
+    ],
+    [
+      "페이즈 5.0은 존재하나요?",
+      "이야기 페이즈 모델은 개인이라는 인간의 범위를 넘어 모든 정보와 연결되는 지성을 이론상의 페이즈 5.0으로 상정합니다. 대규모 언어 모델(LLM)은 이러한 관점에 가까운 사례 중 하나입니다. 다만 5.0이 실현되었다고 단정하는 것은 아니며, 이번 인간 대상 진단은 1.0~4.5를 다룹니다."
+    ]
+  ],
+  "en": [
+    [
+      "What do these numbers mean?",
+      "The integer part represents what you value in relation to the rules of society and life.\n1.x: Following the rules.\n2.x: Winning within the rules.\n3.x: Creating new rules.\n4.x: Coordinating and integrating different rules.\nRules here include social norms, criteria for success, and purposes in life."
+    ],
+    [
+      "What is the difference between .0 and .5?",
+      "Phases with the same integer part share the same basic values. In .0, you live according to those values. In .5, you can consciously direct your actions and your way of life within that worldview. The integer part represents values; the decimal part represents personal agency."
+    ],
+    [
+      "Is a higher number better?",
+      "No. The number is not a measure of human worth or intelligence. Each phase has strengths and limitations, and different values may be useful in different circumstances. A phase is not a fixed personality trait and can change."
+    ],
+    [
+      "How is this different from MBTI?",
+      "MBTI classifies psychological preferences, such as how people perceive information and make decisions, into 16 types. This quiz explores what you value and what kind of story you seek in life through eight phases. It is entertainment based on the story phase model, not a standardized psychological assessment."
+    ],
+    [
+      "Why use fictional characters to explain the phases?",
+      "Values can be difficult to understand in the abstract. By seeing what characters pursue, what conflicts they face, and how they act, we can understand the values of each phase in concrete terms."
+    ],
+    [
+      "Does Phase 5.0 exist?",
+      "The story phase model proposes Phase 5.0 as a theoretical form of intelligence that goes beyond the individual human and connects with information as a whole. Large language models (LLMs) are one example that approaches this idea. This does not establish that Phase 5.0 has been realized. The human-focused quiz covers Phases 1.0 through 4.5."
+    ]
+  ]
+};
+function faqHTML(){return '<section class="resultFaq" aria-label="FAQ"><h3>FAQ</h3>'+faqEntries[lang].map(([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="faqAnswer">'+esc(a)+'</div></details>').join('')+'</section>';}
 function renderResult(id,shared=false){
  const r=resultFor(id),card=cardAsset(id);statusEl.textContent='RESULT';
  screen.innerHTML=(shared?'<div class="sharedBadge">'+t(19)+'</div>':'')+
  '<figure class="resultCard"><a href="'+card+'" target="_blank" rel="noopener"><img src="'+card+'" alt="'+esc(r.phase+' '+r.author+' '+r.desc)+'"></a></figure>'+
- '<div class="resultBtns"><button class="xshare" onclick="shareX(\''+id+'\')">'+t(14)+'</button><button class="linkcopy" onclick="saveResultImage(\''+id+'\')">'+t(15)+'</button><button class="linkcopy" onclick="copyText(sharePageUrl(\''+id+'\'))">'+t(16)+'</button><button class="primary" onclick="copyText(resultText(\''+id+'\'))">'+t(17)+'</button><button class="secondary" onclick="startGame()">'+t(18)+'</button><button class="secondary" onclick="startScreen()">'+t(10)+'</button></div>'+
+ '<div class="resultBtns"><button class="xshare" onclick="shareX(\''+id+'\')">'+t(14)+'</button><button class="linkcopy" onclick="copyText(sharePageUrl(\''+id+'\'))">'+t(16)+'</button><button class="secondary" onclick="startGame()">'+t(18)+'</button><button class="secondary" onclick="startScreen()">'+t(10)+'</button></div>'+
+ faqHTML()+
  (shared?'':'<details class="route"><summary>'+t(11)+'</summary>'+routeHTML()+'</details>')+
  '<div class="allTypes"><h3>ALL 8 TYPES</h3>'+castHTML('typeGrid')+'</div>'+
  '<div class="feedbackBox"><button class="feedbackPost" onclick="postFeedback(\''+id+'\')">'+{ja:'Xでご意見・改善提案',ko:'X에 의견·개선 제안 쓰기',en:'Share feedback on X'}[lang]+'</button></div>';
