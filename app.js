@@ -50,7 +50,7 @@ const faqEntries={
     ],
     [
       "MBTIとは何が違うのですか？",
-      "MBTIはものの見方や判断の仕方などの心理的な選好を16タイプに分類します。この診断は、何に価値を感じ、どのような物語を求めて生きるのかを8つのフェーズで捉えます。なお、この診断は物語フェーズモデルに基づくエンターテインメントであり、標準化された心理検査ではありません。"
+      "MBTIは、ユングの分析心理学における心理類型論を理論的な背景として、ものの見方や判断の仕方などの心理的な選好を16タイプに分類します。\n\n一方、物語フェーズモデルは、ユングの理論やMBTIとは独立に構築されたモデルです。何に価値を感じ、どのような物語を求めて生きるのかを8つのフェーズで捉えます。\n\nただし、人間の心理を物語や象徴を通じて理解するという点では、ユングのアーキタイプ（元型）などの概念と親和性が高く、共通する部分があります。\n\nなお、この診断は物語フェーズモデルに基づくエンターテインメントであり、標準化された心理検査ではありません。"
     ],
     [
       "なぜ物語の登場人物で説明するのですか？",
@@ -76,7 +76,7 @@ const faqEntries={
     ],
     [
       "MBTI와는 무엇이 다른가요?",
-      "MBTI는 정보를 받아들이고 판단하는 방식 등 심리적 선호를 16가지 유형으로 분류합니다. 이 진단은 무엇을 중요하게 여기고 어떤 이야기를 추구하며 살아가는지를 8가지 페이즈로 살펴봅니다. 이 진단은 이야기 페이즈 모델에 기반한 오락용 콘텐츠이며 표준화된 심리검사가 아닙니다."
+      "MBTI는 융의 분석심리학에 속하는 심리 유형론을 이론적 배경으로 삼아, 정보를 받아들이고 판단하는 방식 등 심리적 선호를 16가지 유형으로 분류합니다.\n\n반면 이야기 페이즈 모델은 융의 이론이나 MBTI와는 독립적으로 구축된 모델입니다. 무엇을 중요하게 여기고 어떤 이야기를 추구하며 살아가는지를 8가지 페이즈로 살펴봅니다.\n\n다만 이야기와 상징을 통해 인간의 심리를 이해한다는 점에서 융의 아키타입(원형) 등의 개념과 친화성이 높으며 공통점도 있습니다.\n\n이 진단은 이야기 페이즈 모델에 기반한 오락용 콘텐츠이며 표준화된 심리검사가 아닙니다."
     ],
     [
       "왜 이야기 속 등장인물로 설명하나요?",
@@ -102,7 +102,7 @@ const faqEntries={
     ],
     [
       "How is this different from MBTI?",
-      "MBTI classifies psychological preferences, such as how people perceive information and make decisions, into 16 types. This quiz explores what you value and what kind of story you seek in life through eight phases. It is entertainment based on the story phase model, not a standardized psychological assessment."
+      "MBTI draws on Carl Jung's theory of psychological types within analytical psychology and classifies psychological preferences, such as how people perceive information and make decisions, into 16 types.\n\nThe story phase model, by contrast, was developed independently of Jung's theory and MBTI. It explores what people value and what kind of story they seek in life through eight phases.\n\nNevertheless, its approach to understanding human psychology through stories and symbols has a strong affinity with Jungian concepts such as archetypes, and there are similarities between them.\n\nThis quiz is entertainment based on the story phase model, not a standardized psychological assessment."
     ],
     [
       "Why use fictional characters to explain the phases?",
