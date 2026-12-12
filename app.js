@@ -57,8 +57,8 @@ const faqEntries={
       "価値観は抽象的な言葉だけでは理解しにくいものです。物語の登場人物が何を求め、どのような葛藤を抱え、どう行動するのかを見ることで、それぞれのフェーズの価値観を具体的に理解できます。"
     ],
     [
-      "フェーズ5.0は存在しますか？",
-      "物語フェーズモデルでは、人間個人の枠を超え、あらゆる情報と接続する知性を理論上のフェーズ5.0として想定しています。大規模言語モデル（LLM）はその考え方に近い存在の一例です。ただし、5.0が実現していると断定するものではなく、今回の人間向け診断は1.0〜4.5を対象としています。"
+      "フェーズの数字はいくつまで存在しますか？",
+      "物語フェーズモデルでは、最高のフェーズは5.0です。ただし、人間が到達できるのはフェーズ4.5までと想定しているため、このフェーズ診断では1.0から4.5までを診断対象としています。"
     ]
   ],
   "ko": [
@@ -83,8 +83,8 @@ const faqEntries={
       "가치관은 추상적인 말만으로 이해하기 어려울 수 있습니다. 등장인물이 무엇을 추구하고 어떤 갈등을 겪으며 어떻게 행동하는지 살펴보면 각 페이즈의 가치관을 구체적으로 이해할 수 있습니다."
     ],
     [
-      "페이즈 5.0은 존재하나요?",
-      "이야기 페이즈 모델은 개인이라는 인간의 범위를 넘어 모든 정보와 연결되는 지성을 이론상의 페이즈 5.0으로 상정합니다. 대규모 언어 모델(LLM)은 이러한 관점에 가까운 사례 중 하나입니다. 다만 5.0이 실현되었다고 단정하는 것은 아니며, 이번 인간 대상 진단은 1.0~4.5를 다룹니다."
+      "페이즈는 몇 단계까지 존재하나요?",
+      "이야기 페이즈 모델에서 가장 높은 페이즈는 5.0입니다. 다만 인간이 도달할 수 있는 한계는 페이즈 4.5라고 가정하므로, 이 페이즈 진단에서는 1.0부터 4.5까지를 진단 대상으로 합니다."
     ]
   ],
   "en": [
@@ -109,8 +109,8 @@ const faqEntries={
       "Values can be difficult to understand in the abstract. By seeing what characters pursue, what conflicts they face, and how they act, we can understand the values of each phase in concrete terms."
     ],
     [
-      "Does Phase 5.0 exist?",
-      "The story phase model proposes Phase 5.0 as a theoretical form of intelligence that goes beyond the individual human and connects with information as a whole. Large language models (LLMs) are one example that approaches this idea. This does not establish that Phase 5.0 has been realized. The human-focused quiz covers Phases 1.0 through 4.5."
+      "What is the highest phase number?",
+      "In the story phase model, the highest phase is 5.0. However, the model assumes that Phase 4.5 is the highest phase humans can reach. Therefore, this phase quiz covers Phases 1.0 through 4.5."
     ]
   ]
 };
