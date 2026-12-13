@@ -90,7 +90,7 @@ const faqEntries={
   "en": [
     [
       "What do these numbers mean?",
-      "The integer part represents what you value in relation to the rules of society and life.\n1.x (Order): Following the rules.\n2.x (Competition): Winning within the rules.\n3.x (Creation): Creating new rules.\n4.x (Harmony): Coordinating and integrating different rules.\nRules here include social norms, criteria for success, and purposes in life."
+      "The integer part represents what you value in relation to the rules of society and life.\n1.x (Lawful): Following the rules.\n2.x (Competition): Winning within the rules.\n3.x (Creation): Creating new rules.\n4.x (Harmony): Coordinating and integrating different rules.\nRules here include social norms, criteria for success, and purposes in life."
     ],
     [
       "What is the difference between .0 and .5?",
