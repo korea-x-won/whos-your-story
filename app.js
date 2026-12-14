@@ -38,7 +38,7 @@ const faqEntries={
   "ja": [
     [
       "この数字は何を意味していますか？",
-      "整数部分は、社会や人生のルールに対して何に価値を感じるかを表しています。\n1.x (秩序)：ルールを守ること。\n2.x (向上)：既存のルールの中で能力や成果を高めること。\n3.x (探索)：既存のルールを問い直し、自分にとっての価値や生きる意味を探すこと。\n4.x (調和)：さまざまなルールを調整・統合すること。\nここでいうルールには、社会規範だけでなく、評価基準や人生の目的なども含まれます。"
+      "整数部分は、社会や人生のルールに対して何に価値を感じるかを表しています。\n1.x (適応)：既存のルールや環境に自分を合わせること。\n2.x (向上)：既存のルールの中で能力や成果を高めること。\n3.x (探索)：既存のルールを問い直し、自分にとっての価値や生きる意味を探すこと。\n4.x (調和)：さまざまなルールを調整・統合すること。\nここでいうルールには、社会規範だけでなく、評価基準や人生の目的なども含まれます。"
     ],
     [
       "「.0」と「.5」の違いは何ですか？",
@@ -64,7 +64,7 @@ const faqEntries={
   "ko": [
     [
       "이 숫자는 무엇을 의미하나요?",
-      "정수 부분은 사회와 삶의 규칙에 대해 무엇을 중요하게 여기는지를 나타냅니다.\n1.x (질서): 규칙을 지키는 것.\n2.x (향상): 기존의 규칙 안에서 능력과 성과를 높이는 것.\n3.x (탐색): 기존의 규칙을 다시 생각하고, 자신에게 중요한 가치와 삶의 의미를 찾는 것.\n4.x (조화): 다양한 규칙을 조정하고 통합하는 것.\n여기서 규칙은 사회 규범뿐 아니라 평가 기준, 삶의 목적 등도 포함합니다."
+      "정수 부분은 사회와 삶의 규칙에 대해 무엇을 중요하게 여기는지를 나타냅니다.\n1.x (적응): 기존의 규칙과 환경에 자신을 맞추는 것.\n2.x (향상): 기존의 규칙 안에서 능력과 성과를 높이는 것.\n3.x (탐색): 기존의 규칙을 다시 생각하고, 자신에게 중요한 가치와 삶의 의미를 찾는 것.\n4.x (조화): 다양한 규칙을 조정하고 통합하는 것.\n여기서 규칙은 사회 규범뿐 아니라 평가 기준, 삶의 목적 등도 포함합니다."
     ],
     [
       "‘.0’과 ‘.5’의 차이는 무엇인가요?",
@@ -90,7 +90,7 @@ const faqEntries={
   "en": [
     [
       "What do these numbers mean?",
-      "The integer part represents what you value in relation to the rules of society and life.\n1.x (Lawful): Following the rules.\n2.x (Improvement): Improving abilities and outcomes within existing rules.\n3.x (Exploration): Questioning existing rules and seeking one's own values and meaning in life.\n4.x (Harmony): Coordinating and integrating different rules.\nRules here include social norms, criteria for success, and purposes in life."
+      "The integer part represents what you value in relation to the rules of society and life.\n1.x (Adaptation): Adapting oneself to existing rules and one's environment.\n2.x (Improvement): Improving abilities and outcomes within existing rules.\n3.x (Exploration): Questioning existing rules and seeking one's own values and meaning in life.\n4.x (Harmony): Coordinating and integrating different rules.\nRules here include social norms, criteria for success, and purposes in life."
     ],
     [
       "What is the difference between .0 and .5?",
