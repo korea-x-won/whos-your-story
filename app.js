@@ -30,8 +30,8 @@ function startScreen(){const titleUrl=new URL(location.href);titleUrl.searchPara
 function startGame(){current='q1';history=[];renderQuestion();}
 function routeHTML(){return `<ol>${history.map(h=>`<li>${esc(nodes[h.id].text)} → ${h.answer?'YES':'NO'}</li>`).join('')}</ol>`;}
 function renderQuestion(){const n=nodes[current],cand=reach[current];statusEl.textContent=`Q${history.length+1}`;screen.innerHTML=`<div class="questionHead"><div class="qno">QUESTION ${history.length+1}</div><div class="candidates">${t(12)} ${cand.length} / 8</div></div><div class="questionBox"><div class="questionText">${esc(n.text)}</div></div><div class="answers"><button class="answer yes" onclick="answer(true)"><small>YES</small>${t(7)}</button><button class="answer no" onclick="answer(false)"><small>NO</small>${t(8)}</button></div>${castHTML('candidateStrip',cand)}<div class="controls"><button class="ghost" onclick="undo()" ${history.length?'':'disabled'}>${t(9)}</button><button class="ghost" onclick="startScreen()">${t(10)}</button></div><details class="route"><summary>${t(11)}</summary>${routeHTML()}</details>`;}
-function submitAnalytics(resultId){if(!analyticsEndpoint)return;const payload={lang,gender,result:resultId,answers:history.map(({id,answer})=>[id,answer])};fetch(analyticsEndpoint,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}
-function answer(value){const next=nodes[current][value?'yes':'no'];history.push({id:current,answer:value});if(results[next]){submitAnalytics(next);renderResult(next);}else{current=next;renderQuestion();}}
+function submitAnalytics(resultId){if(!analyticsEndpoint)return null;const payload={lang,gender,result:resultId,answers:history.map(({id,answer})=>[id,answer])};return fetch(analyticsEndpoint,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,signal:AbortSignal.timeout(8000)}).catch(()=>{});}
+function answer(value){const next=nodes[current][value?'yes':'no'];history.push({id:current,answer:value});if(results[next]){const collection=submitAnalytics(next);renderResult(next,false,collection);}else{current=next;renderQuestion();}}
 function undo(){if(history.length){current=history.pop().id;renderQuestion();}}
 function resultFor(id){const r={...results[id]};if(gender==='female'){if(id==='r15')r.recs=[r.recs[0],{ja:'若きウェルテルの悩み',ko:'젊은 베르테르의 슬픔',en:'The Sorrows of Young Werther'}[lang],r.recs[2]];if(id==='r25'){r.detailTag={ja:'はぁ？あんたバカァ？',ko:'뭐? 너 바보야?',en:'Huh? Are you kidding me?'}[lang];r.desc={ja:'困難を課題と捉え、努力や工夫によって成長できると信じます。挑戦や強いライバルとの出会いを楽しみ、自ら行動することで人生を切り拓いていきます。',ko:'어려움을 과제로 받아들이고, 노력과 궁리를 통해 성장할 수 있다고 믿습니다. 도전과 강한 라이벌과의 만남을 즐기며, 스스로 행동하여 삶을 개척합니다.',en:'You see difficulties as challenges and believe you can grow through effort and ingenuity. You enjoy taking on challenges and meeting strong rivals, shaping your life through your own actions.'}[lang];}}return r;}
 const faqEntries={
@@ -115,15 +115,55 @@ const faqEntries={
   ]
 };
 function faqHTML(){return '<section class="resultFaq" aria-label="FAQ"><h3>FAQ</h3>'+faqEntries[lang].map(([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="faqAnswer">'+esc(a)+'</div></details>').join('')+'</section>';}
-function renderResult(id,shared=false){
+const distributionWords={
+ja:{title:'みんなの診断結果',loading:'集計データを読み込み中…',unavailable:'現在、集計データを取得できません。',empty:'まだ集計データがありません。',retry:'再読み込み',total:'累計診断回数',note:'全言語・男女版の完了した診断を集計（再診断を含む）。人口全体の分布ではありません。',own:(p,v)=>'あなたのフェーズ '+p+' は全体の '+v+'%',shared:(p,v)=>'フェーズ '+p+' は全体の '+v+'%'},
+ko:{title:'전체 진단 결과',loading:'통계 데이터를 불러오는 중…',unavailable:'현재 통계 데이터를 불러올 수 없습니다.',empty:'아직 집계된 데이터가 없습니다.',retry:'다시 불러오기',total:'누적 진단 횟수',note:'모든 언어·캐릭터 버전의 완료된 진단을 집계합니다(재진단 포함). 전체 인구의 분포가 아닙니다.',own:(p,v)=>'당신의 페이즈 '+p+'는 전체의 '+v+'%',shared:(p,v)=>'페이즈 '+p+'는 전체의 '+v+'%'},
+en:{title:'Results across all players',loading:'Loading statistics…',unavailable:'Statistics are currently unavailable.',empty:'No completed quiz results yet.',retry:'Retry',total:'Completed quizzes',note:'All languages and character versions combined, including repeat attempts. Not a population estimate.',own:(p,v)=>'Your Phase '+p+' accounts for '+v+'% of all results',shared:(p,v)=>'Phase '+p+' accounts for '+v+'% of all results'}
+}[lang];
+function distributionHTML(){return analyticsEndpoint?'<section class="resultDistribution" aria-label="'+esc(distributionWords.title)+'"><h3>'+esc(distributionWords.title)+'</h3><div class="distributionBody" role="status">'+esc(distributionWords.loading)+'</div></section>':'';}
+function normalizeDistribution(data){
+ if(!data||!Number.isSafeInteger(data.total)||data.total<0||!data.counts||typeof data.counts!=='object')throw Error('invalid distribution');
+ const counts=ids.map(id=>data.counts[id]);
+ if(counts.some(n=>!Number.isSafeInteger(n)||n<0)||counts.reduce((s,n)=>s+n,0)!==data.total)throw Error('invalid counts');
+ return {total:data.total,counts};
+}
+function distributionContent(data,id,shared){
+ const {total,counts}=normalizeDistribution(data),w=distributionWords;
+ if(!total)return '<p>'+esc(w.empty)+'</p>';
+ const i=ids.indexOf(id),phase=k=>ids[k].slice(1,2)+'.'+ids[k].slice(2);
+ const pct=n=>(n/total*100).toFixed(1);
+ return '<p class="distributionOwn">'+esc((shared?w.shared:w.own)(phase(i),pct(counts[i])))+'</p>'+
+ '<div class="distributionRows">'+counts.map((n,k)=>'<div class="distributionRow'+(k===i?' current':'')+'"><span class="distributionPhase">'+phase(k)+'</span><div class="distributionTrack"><div class="distributionBar" style="width:'+n/total*100+'%"></div></div><span class="distributionValue">'+pct(n)+'%</span></div>').join('')+'</div>'+
+ '<p class="distributionTotal">'+esc(w.total)+': '+total.toLocaleString(lang)+'</p><p class="distributionNote">'+esc(w.note)+'</p>';
+}
+async function loadDistribution(id,shared=false,collection=null){
+ const body=screen.querySelector('.distributionBody');if(!body)return;
+ const w=distributionWords;body.textContent=w.loading;
+ try{
+  if(collection)await collection;
+  if(!body.isConnected)return;
+  const endpoint=new URL(analyticsEndpoint);endpoint.pathname=endpoint.pathname.replace(/\/collect\/?$/,'/distribution');endpoint.search='';endpoint.hash='';
+  const response=await fetch(endpoint.href,{mode:'cors',cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error('stats unavailable');
+  const html=distributionContent(await response.json(),id,shared);
+  if(body.isConnected)body.innerHTML=html;
+ }catch{
+  if(!body.isConnected)return;
+  body.textContent=w.unavailable+' ';
+  const retry=document.createElement('button');retry.type='button';retry.className='distributionRetry';retry.textContent=w.retry;retry.addEventListener('click',()=>loadDistribution(id,shared));body.append(retry);
+ }
+}
+function renderResult(id,shared=false,collection=null){
  const r=resultFor(id),card=cardAsset(id);statusEl.textContent='RESULT';
  screen.innerHTML=(shared?'<div class="sharedBadge">'+t(19)+'</div>':'')+
  '<figure class="resultCard"><a href="'+card+'" target="_blank" rel="noopener"><img src="'+card+'" alt="'+esc(r.phase+' '+r.author+' '+r.desc)+'"></a></figure>'+
+ distributionHTML()+
  '<div class="resultBtns"><button class="xshare" onclick="shareX(\''+id+'\')">'+t(14)+'</button><button class="linkcopy" onclick="copyText(sharePageUrl(\''+id+'\'))">'+t(16)+'</button><button class="secondary" onclick="startGame()">'+t(18)+'</button><button class="secondary" onclick="startScreen()">'+t(10)+'</button></div>'+
  faqHTML()+
  (shared?'':'<details class="route"><summary>'+t(11)+'</summary>'+routeHTML()+'</details>')+
  '<div class="allTypes"><h3>ALL 8 TYPES</h3>'+castHTML('typeGrid')+'</div>'+
  '<div class="feedbackBox"><button class="feedbackPost" onclick="postFeedback(\''+id+'\')">'+{ja:'Xでご意見・改善提案',ko:'X에 의견·개선 제안 쓰기',en:'Share feedback on X'}[lang]+'</button></div>';
+ loadDistribution(id,shared,collection);
 }
 function resultText(id){const r=resultFor(id);return `WHO'S YOUR STORY?\n${r.phase} ${r.detailTag}\n${r.author}\n${r.desc}`;}
 

@@ -153,6 +153,23 @@ export default {
       }
     }
 
+    // Public aggregate only: no language, location, route, or device breakdown.
+    if (url.pathname === "/distribution" && request.method === "GET") {
+      try {
+        const rows = await env.DB.prepare("SELECT result_id, SUM(total) AS total FROM result_totals GROUP BY result_id").all();
+        const counts = Object.fromEntries([...RESULTS].map(id => [id, 0]));
+        for (const row of rows.results || []) {
+          if (!RESULTS.has(row.result_id) || !Number.isSafeInteger(row.total) || row.total < 0) throw Error("invalid count");
+          counts[row.result_id] = row.total;
+        }
+        const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+        if (!Number.isSafeInteger(total)) throw Error("invalid total");
+        return json({ total, counts }, 200, originAllowed ? origin : "");
+      } catch {
+        return json({ error: "storage_unavailable" }, 503, originAllowed ? origin : "");
+      }
+    }
+
     if (url.pathname === "/stats" && request.method === "GET") {
       const auth = request.headers.get("Authorization") || "";
       const supplied = auth.startsWith("Bearer ") ? auth.slice(7) : "";
